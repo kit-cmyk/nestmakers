@@ -262,7 +262,7 @@ export default function Chat() {
         )}
 
         <View style={s.matchPill}>
-          <Text style={s.matchPillText}>You matched on Nestmakers</Text>
+          <Text style={s.matchPillText}>You matched on Kindred</Text>
         </View>
 
         {messages.map((msg) => (
@@ -287,7 +287,7 @@ export default function Chat() {
             <View style={s.paymentBody}>
               <Text style={s.paymentTitle}>Safety notice - financial discussion detected</Text>
               <Text style={s.paymentText}>
-                Nestmakers does not facilitate payments. Never transfer money outside a formal, legally reviewed agreement. Feeling pressured?{' '}
+                Kindred does not facilitate payments. Never transfer money outside a formal, legally reviewed agreement. Feeling pressured?{' '}
                 <Text style={{ color: NM.danger, fontWeight: '700' }}>Report</Text>.
               </Text>
               <TouchableOpacity onPress={() => setShowPaymentBanner(false)} style={s.paymentAck}>

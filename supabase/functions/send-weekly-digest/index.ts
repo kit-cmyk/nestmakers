@@ -70,7 +70,7 @@ Deno.serve(async () => {
 
     const html = `
       <div style="font-family:-apple-system,sans-serif;max-width:480px;margin:0 auto;color:#2A1F3D;padding:24px">
-        <p style="font-size:13px;color:#8B6FC5;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Nestmakers</p>
+        <p style="font-size:13px;color:#8B6FC5;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Kindred</p>
         <h2 style="font-weight:300;font-size:28px;margin:0 0 8px">Hey ${name} 👋</h2>
         <p style="color:#7A6E8A;margin:0 0 24px">Here's your weekly snapshot.</p>
 
@@ -84,7 +84,7 @@ Deno.serve(async () => {
         </div>
 
         <p style="font-size:14px;color:#4A3D5E;margin-bottom:32px">
-          Open Nestmakers to catch up with your matches and continue your journey.
+          Open Kindred to catch up with your matches and continue your journey.
         </p>
 
         <p style="font-size:11px;color:#7A6E8A;border-top:1px solid rgba(42,31,61,0.08);padding-top:16px">
@@ -100,9 +100,9 @@ Deno.serve(async () => {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: 'Nestmakers <hello@nestmakers.app>',
+        from: 'Kindred <hello@nestmakers.app>',
         to: user.email,
-        subject: `Your Nestmakers week — ${newMatches ?? 0} new ${matchWord}`,
+        subject: `Your Kindred week — ${newMatches ?? 0} new ${matchWord}`,
         html,
       }),
     });

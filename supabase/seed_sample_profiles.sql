@@ -1,4 +1,4 @@
--- Nestmakers — Sample profile seed
+-- Kindred — Sample profile seed
 -- Run this in the Supabase SQL editor (runs as postgres, bypasses RLS)
 -- Creates 6 fake auth users + matching profiles for browse testing.
 
@@ -13,12 +13,12 @@ declare
     '66666666-0000-0000-0000-000000000006'::uuid
   ];
   emails text[] := array[
-    'sample.giver1@nestmakers.test',
-    'sample.giver2@nestmakers.test',
-    'sample.giver3@nestmakers.test',
-    'sample.seeker1@nestmakers.test',
-    'sample.seeker2@nestmakers.test',
-    'sample.both1@nestmakers.test'
+    'sample.giver1@kindred.test',
+    'sample.giver2@kindred.test',
+    'sample.giver3@kindred.test',
+    'sample.seeker1@kindred.test',
+    'sample.seeker2@kindred.test',
+    'sample.both1@kindred.test'
   ];
   i int;
 begin
@@ -59,7 +59,7 @@ insert into profiles (
 values
   (
     '11111111-0000-0000-0000-000000000001',
-    'sample.giver1@nestmakers.test',
+    'sample.giver1@kindred.test',
     'Marcus', 'Marcus', false,
     '1990-03-15', 'United States', 'giver',
     array['sperm'],
@@ -76,7 +76,7 @@ values
   ),
   (
     '22222222-0000-0000-0000-000000000002',
-    'sample.giver2@nestmakers.test',
+    'sample.giver2@kindred.test',
     'Lena', 'Lena', false,
     '1988-07-22', 'Canada', 'giver',
     array['egg'],
@@ -93,7 +93,7 @@ values
   ),
   (
     '33333333-0000-0000-0000-000000000003',
-    'sample.giver3@nestmakers.test',
+    'sample.giver3@kindred.test',
     'James', null, true,
     '1992-11-05', 'United Kingdom', 'giver',
     array['sperm'],
@@ -110,7 +110,7 @@ values
   ),
   (
     '44444444-0000-0000-0000-000000000004',
-    'sample.seeker1@nestmakers.test',
+    'sample.seeker1@kindred.test',
     'Sofia', 'Sofia', false,
     '1985-05-30', 'Australia', 'seeker',
     '{}',
@@ -126,7 +126,7 @@ values
   ),
   (
     '55555555-0000-0000-0000-000000000005',
-    'sample.seeker2@nestmakers.test',
+    'sample.seeker2@kindred.test',
     'Priya', 'Priya', false,
     '1991-08-18', 'India', 'seeker',
     '{}',
@@ -142,7 +142,7 @@ values
   ),
   (
     '66666666-0000-0000-0000-000000000006',
-    'sample.both1@nestmakers.test',
+    'sample.both1@kindred.test',
     'Alex', 'Alex', false,
     '1993-01-11', 'New Zealand', 'both',
     array['sperm'],

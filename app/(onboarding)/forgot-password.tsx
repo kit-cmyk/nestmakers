@@ -32,7 +32,7 @@ export default function ForgotPassword() {
     setError('');
     setLoading(true);
     await supabase.auth.resetPasswordForEmail(trimmed.toLowerCase(), {
-      redirectTo: 'nestmakers://reset-password',
+      redirectTo: 'kindred://reset-password',
     });
     setLoading(false);
     setStep('sent');

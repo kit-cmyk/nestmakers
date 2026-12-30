@@ -1,4 +1,4 @@
-# Nestmakers
+# Kindred
 
 A privacy-first matchmaking app for people who want a serious, intentional path to starting a family. Built with Expo (React Native) and Supabase.
 

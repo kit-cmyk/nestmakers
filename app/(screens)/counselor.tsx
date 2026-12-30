@@ -82,11 +82,11 @@ export default function Counselor() {
   const handleBook = (name: string) => {
     const subject = encodeURIComponent(`Booking request — ${name}`);
     const body = encodeURIComponent(
-      `Hi,\n\nI'd like to book a session with ${name} through Nestmakers.\n\nPlease let me know their next available slot.\n\nThank you.`,
+      `Hi,\n\nI'd like to book a session with ${name} through Kindred.\n\nPlease let me know their next available slot.\n\nThank you.`,
     );
     Alert.alert(
       `Book with ${name}`,
-      "This will open your email app to send a booking request. Sessions are confidential and not shared with Nestmakers.",
+      "This will open your email app to send a booking request. Sessions are confidential and not shared with Kindred.",
       [
         {
           text: 'Send booking request',

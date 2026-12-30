@@ -502,7 +502,7 @@ export default function EditProfile() {
               <Text style={s.fieldLabel}>Alias</Text>
               <View style={[s.inputWrap, errors.alias && s.inputError, { marginTop: 8 }]}>
                 <Ionicons name="at-outline" size={18} color={errors.alias ? NM.danger : NM.ink3} style={s.inputIcon} />
-                <TextInput style={s.input} value={alias} onChangeText={v => { setAlias(v); setErrors(e => ({ ...e, alias: hasProfanity(v) ? "Your alias contains language that isn't allowed." : undefined as any })); }} placeholder="e.g. Starling, J.M., NestSeeker42" placeholderTextColor={NM.ink3} autoCorrect={false} />
+                <TextInput style={s.input} value={alias} onChangeText={v => { setAlias(v); setErrors(e => ({ ...e, alias: hasProfanity(v) ? "Your alias contains language that isn't allowed." : undefined as any })); }} placeholder="e.g. Starling, J.M., Seeker42" placeholderTextColor={NM.ink3} autoCorrect={false} />
               </View>
               {errors.alias ? <Text style={s.errorText}>{errors.alias}</Text> : null}
             </>

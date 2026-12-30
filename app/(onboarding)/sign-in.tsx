@@ -80,7 +80,7 @@ export default function SignIn() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <Text style={s.wordmark}>Nestmakers</Text>
+        <Text style={s.wordmark}>Kindred</Text>
         <Text style={s.title}>
           How a family{'\n'}
           <Text style={s.italic}>begins</Text>

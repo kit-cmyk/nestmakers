@@ -1,13 +1,13 @@
 {
   "expo": {
-    "name": "Nestmakers",
+    "name": "Kindred",
     "slug": "nestmakers",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "scheme": "nestmakers",
+    "scheme": "kindred",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -15,7 +15,7 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.nestmakers.app"
+      "bundleIdentifier": "com.kindred.app"
     },
     "android": {
       "adaptiveIcon": {
@@ -24,7 +24,7 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "app.nestmakers"
+      "package": "app.kindred"
     },
     "web": {
       "bundler": "metro",
@@ -47,7 +47,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Nestmakers uses your location to show you profiles nearby."
+          "locationWhenInUsePermission": "Kindred uses your location to show you profiles nearby."
         }
       ]
     ],

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Nestmaker's matchmaking is a multi-layer funnel: hard database constraints → soft browse filters → deal-breaker auto-declines → user-driven likes → mutual-like match creation.
+Kindred's matchmaking is a multi-layer funnel: hard database constraints → soft browse filters → deal-breaker auto-declines → user-driven likes → mutual-like match creation.
 
 The core model is **directional interest** — a user likes another profile, and a match is only created when both parties have liked each other (mutual like). Discovery is browse-based with filters. Profiles are ranked by compatibility score so best matches surface first in the deck.
 

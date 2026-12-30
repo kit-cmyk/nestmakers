@@ -66,11 +66,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     try {
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: 'nestmakers://', skipBrowserRedirect: true },
+        options: { redirectTo: 'kindred://', skipBrowserRedirect: true },
       });
       if (error || !data.url) return error?.message ?? 'Could not start Google sign-in';
 
-      const result = await WebBrowser.openAuthSessionAsync(data.url, 'nestmakers://');
+      const result = await WebBrowser.openAuthSessionAsync(data.url, 'kindred://');
       if (result.type !== 'success') return null; // user cancelled
 
       const codeMatch = result.url.match(/[?&]code=([^&#]+)/);

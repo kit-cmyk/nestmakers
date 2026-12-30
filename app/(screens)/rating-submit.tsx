@@ -90,7 +90,7 @@ export default function RatingSubmit() {
           <Ionicons name="checkmark" size={32} color="#fff" />
         </View>
         <Text style={s.thankTitle}>Rating submitted</Text>
-        <Text style={s.thankSub}>Your private rating helps the Nestmakers community.</Text>
+        <Text style={s.thankSub}>Your private rating helps the Kindred community.</Text>
       </View>
     );
   }

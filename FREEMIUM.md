@@ -2,7 +2,7 @@
 
 ## Philosophy
 
-Nestmakers operates in a high-stakes, emotionally charged space — fertility journeys. The freemium model must never feel like a paywall on hope. Free users get a genuine, useful experience. Premium removes friction and surfaces signal faster. The gate is on speed and depth, not core access.
+Kindred operates in a high-stakes, emotionally charged space — fertility journeys. The freemium model must never feel like a paywall on hope. Free users get a genuine, useful experience. Premium removes friction and surfaces signal faster. The gate is on speed and depth, not core access.
 
 ---
 
@@ -136,7 +136,7 @@ Bottom sheet paywall triggered via a lightweight Zustand slice (`premiumSheetSto
 
 **Step 7 — RC Dashboard setup**
 - Create entitlement: `premium`
-- Create two products: `nestmaker_premium_monthly` · `nestmaker_premium_annual`
+- Create two products: `kindred_premium_monthly` · `kindred_premium_annual`
 - Map both products to the `premium` entitlement
 
 **Step 8 — DB sync (after RC dashboard is live)**

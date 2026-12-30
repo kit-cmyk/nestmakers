@@ -25,7 +25,7 @@ export async function registerForPushNotifications(): Promise<string | null> {
 
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync('default', {
-        name: 'Nestmakers',
+        name: 'Kindred',
         importance: Notifications.AndroidImportance.MAX,
         vibrationPattern: [0, 250, 250, 250],
         lightColor: '#C9B1E8',
@@ -89,7 +89,7 @@ export async function notifyNewMatch(matchedUserId: string, senderName: string) 
   await sendUserNotification(
     matchedUserId,
     'New match!',
-    `You matched with ${senderName} on Nestmakers.`,
+    `You matched with ${senderName} on Kindred.`,
     'match',
     { type: 'match' },
   );
@@ -109,7 +109,7 @@ export async function notifyJourneyConfirmation(partnerId: string, milestoneLabe
   await sendUserNotification(
     partnerId,
     'Journey confirmation received',
-    `${confirmerName} confirmed a ${milestoneLabel}. Open Nestmakers to confirm your side.`,
+    `${confirmerName} confirmed a ${milestoneLabel}. Open Kindred to confirm your side.`,
     'journey',
     { type: 'journey' },
   );
@@ -119,7 +119,7 @@ export async function notifyNewLike(recipientId: string) {
   await sendUserNotification(
     recipientId,
     'Someone liked your profile',
-    'Open Nestmakers to see who.',
+    'Open Kindred to see who.',
     'like',
     { type: 'like' },
   );

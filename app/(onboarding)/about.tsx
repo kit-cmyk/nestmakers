@@ -107,7 +107,7 @@ export default function About() {
         setPickerDate(date);
         setErrors((e) => ({
           ...e,
-          dob: isAdult(date) ? undefined as any : 'You must be 18 or older to join Nestmakers.',
+          dob: isAdult(date) ? undefined as any : 'You must be 18 or older to join Kindred.',
         }));
       }
     } else if (date) {
@@ -119,7 +119,7 @@ export default function About() {
     setDob(pickerDate);
     setErrors((e) => ({
       ...e,
-      dob: isAdult(pickerDate) ? undefined as any : 'You must be 18 or older to join Nestmakers.',
+      dob: isAdult(pickerDate) ? undefined as any : 'You must be 18 or older to join Kindred.',
     }));
     setShowPicker(false);
   };
@@ -133,7 +133,7 @@ export default function About() {
     if (!dob) {
       e.dob = 'Please enter your date of birth.';
     } else if (!isAdult(dob)) {
-      e.dob = 'You must be 18 or older to join Nestmakers.';
+      e.dob = 'You must be 18 or older to join Kindred.';
     }
     if (!location.trim()) e.location = 'Please enter your location.';
     setErrors(e);
@@ -253,7 +253,7 @@ export default function About() {
                           : undefined as any,
                       }));
                     }}
-                    placeholder="e.g. Starling, J.M., NestSeeker42"
+                    placeholder="e.g. Starling, J.M., Seeker42"
                     placeholderTextColor={NM.ink3}
                     autoCapitalize="words"
                     autoCorrect={false}

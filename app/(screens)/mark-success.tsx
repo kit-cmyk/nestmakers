@@ -36,7 +36,7 @@ const OPTIONS = [
     kicker: 'Birth · highest honour',
     title: 'Successful Birth',
     desc: 'A child was born. Seeker chooses whether to share publicly.',
-    badge: 'Nestmaker',
+    badge: 'Kindred',
     tone: NM.lavender,
     dual: false,
     note: 'Seeker only · optional public share',

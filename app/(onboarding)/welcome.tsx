@@ -15,7 +15,7 @@ export default function Welcome() {
 
       <SafeAreaView style={s.safe}>
         <View style={s.inner}>
-          <Text style={s.wordmark}>Nestmakers</Text>
+          <Text style={s.wordmark}>Kindred</Text>
 
           <View style={s.mid}>
             <Text style={s.headline}>
