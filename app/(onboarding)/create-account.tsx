@@ -55,7 +55,7 @@ export default function CreateAccount() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <Text style={s.wordmark}>Nestmakers</Text>
+        <Text style={s.wordmark}>Kindred</Text>
         <Text style={s.title}>Create your{'\n'}account</Text>
         <Text style={s.sub}>Your email and password are kept private — your profile name is what others see.</Text>
 

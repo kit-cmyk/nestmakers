@@ -215,7 +215,7 @@ export default function SafetyPrivacy() {
           <View style={s.e2eInfo}>
             <Text style={s.e2eTitle}>Private conversations</Text>
             <Text style={s.e2eSub}>
-              Conversations stay inside Nestmakers and are protected by account-level access controls.
+              Conversations stay inside Kindred and are protected by account-level access controls.
             </Text>
           </View>
         </View>
@@ -281,7 +281,7 @@ export default function SafetyPrivacy() {
             </View>
             <View style={s.actionInfo}>
               <Text style={s.actionLabel}>Community guidelines</Text>
-              <Text style={s.actionSub}>What's allowed on Nestmakers</Text>
+              <Text style={s.actionSub}>What's allowed on Kindred</Text>
             </View>
             <Ionicons name="chevron-forward" size={16} color={NM.ink3} />
           </TouchableOpacity>
@@ -311,7 +311,7 @@ export default function SafetyPrivacy() {
             </View>
             <View style={s.actionInfo}>
               <Text style={s.actionLabel}>Download my data</Text>
-              <Text style={s.actionSub}>Get a copy of everything Nestmakers holds about you</Text>
+              <Text style={s.actionSub}>Get a copy of everything Kindred holds about you</Text>
             </View>
             <Ionicons name="chevron-forward" size={16} color={NM.ink3} />
           </TouchableOpacity>

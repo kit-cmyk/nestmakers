@@ -1,4 +1,4 @@
--- Nestmakers database schema
+-- Kindred database schema
 -- Run this in the Supabase SQL editor
 -- Safe to re-run: all statements are idempotent.
 

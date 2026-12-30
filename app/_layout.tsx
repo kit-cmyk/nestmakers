@@ -44,7 +44,7 @@ export default function RootLayout() {
       }
     });
 
-    // Handle password-reset deep links (PKCE: nestmakers://reset-password?code=xxx)
+    // Handle password-reset deep links (PKCE: kindred://reset-password?code=xxx)
     const handleDeepLink = async (url: string) => {
       const parsed = ExpoLinking.parse(url);
       const code = parsed.queryParams?.code as string | undefined;

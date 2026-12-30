@@ -185,7 +185,7 @@ export default function Notifications() {
         <View style={s.noteCard}>
           <Ionicons name="information-circle-outline" size={14} color={NM.ink3} />
           <Text style={s.noteText}>
-            In-app reminders can still appear while you are actively using Nestmakers.
+            In-app reminders can still appear while you are actively using Kindred.
           </Text>
         </View>
 

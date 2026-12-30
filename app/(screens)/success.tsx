@@ -23,7 +23,7 @@ export default function Success() {
   const partnerDisplay = partnerName ?? 'your partner';
   const journeyCount = (profile?.journeys_completed ?? 0) + 1;
   const journeyBlocks = Math.min(journeyCount, 8);
-  const medal = badgeLabel ?? 'Nestmaker';
+  const medal = badgeLabel ?? 'Kindred';
   const ordinalSuffix = (n: number) => {
     const s = ['th', 'st', 'nd', 'rd'];
     const v = n % 100;

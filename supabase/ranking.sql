@@ -1,4 +1,4 @@
--- Nestmakers — server-side ranked browse feed + behavioural signal tables.
+-- Kindred — server-side ranked browse feed + behavioural signal tables.
 -- Run in the Supabase SQL editor AFTER schema.sql.
 -- Safe to re-run: all statements are idempotent.
 

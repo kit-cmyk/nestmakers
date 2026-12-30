@@ -1,4 +1,4 @@
--- Nestmakers — Sample likes & matches for kitpimentel@outlook.com
+-- Kindred — Sample likes & matches for kitpimentel@outlook.com
 -- Run this AFTER seed_sample_profiles.sql.
 -- Requires Kit's profile to exist in the profiles table.
 -- The handle_mutual_like trigger auto-creates matches + threads for mutual pairs.
