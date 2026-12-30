@@ -18,7 +18,6 @@ const OPTIONS = [
     badge: 'Trusted Donor',
     tone: NM.sage,
     dual: true,
-    label: 'successful donation',
   },
   {
     id: 'preg',
@@ -29,7 +28,6 @@ const OPTIONS = [
     tone: NM.peach,
     dual: false,
     note: 'Seeker only · medical privacy',
-    label: 'confirmed pregnancy',
   },
   {
     id: 'birth',
@@ -40,21 +38,17 @@ const OPTIONS = [
     tone: NM.lavender,
     dual: false,
     note: 'Seeker only · optional public share',
-    label: 'successful birth',
   },
 ];
 
 export default function MarkSuccess() {
   const router = useRouter();
   const { partnerId, partnerName } = useLocalSearchParams<{ partnerId?: string; partnerName?: string }>();
-  const { profile, session, setProfile } = useAuthStore();
+  const { session } = useAuthStore();
   const [selected, setSelected] = useState('donation');
   const [submitting, setSubmitting] = useState(false);
 
   const displayPartner = partnerName ?? 'your match';
-  const myName = profile?.is_anonymous
-    ? (profile.display_name ?? 'Your match')
-    : (profile?.first_name ?? 'Your match');
 
   const handleSubmit = async () => {
     if (submitting || !session?.user) return;
@@ -76,16 +70,8 @@ export default function MarkSuccess() {
       return;
     }
 
-    // Increment journeys_completed on the local profile (DB has no function for this yet)
-    const newCount = (profile?.journeys_completed ?? 0) + 1;
-    await supabase
-      .from('profiles')
-      .update({ journeys_completed: newCount })
-      .eq('id', userId);
-    if (profile) setProfile({ ...profile, journeys_completed: newCount });
-
     if (partnerId) {
-      await notifyJourneyConfirmation(partnerId, opt.label, myName);
+      await notifyJourneyConfirmation(partnerId);
     }
 
     router.push({

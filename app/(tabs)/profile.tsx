@@ -44,17 +44,17 @@ export default function Profile() {
 
     setUploadPct(0);
     try {
-      const ext = getFileExtension(asset.name, 'pdf');
+      const ext = getFileExtension(asset.name, 'pdf').replace(/[^a-z0-9]/g, '') || 'pdf';
       const filename = `${Date.now()}.${ext}`;
       const contentType = getMimeType(asset.name, asset.mimeType, 'application/pdf');
-      const url = await uploadFileFromUri(
+      const path = await uploadFileFromUri(
         'medical-files',
         `${userId}/${filename}`,
         asset.uri,
         contentType,
         setUploadPct,
       );
-      const updated = [...(profile?.medical_file_urls ?? []), url];
+      const updated = [...(profile?.medical_file_urls ?? []), path];
       const { error } = await supabase
         .from('profiles')
         .update({ medical_file_urls: updated })

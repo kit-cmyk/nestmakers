@@ -13,5 +13,5 @@ end;
 $$;
 
 -- Only the owning user may call this.
-revoke all on function delete_my_account() from public;
+revoke all on function delete_my_account() from public, anon;
 grant execute on function delete_my_account() to authenticated;
