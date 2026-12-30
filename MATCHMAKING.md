@@ -40,11 +40,12 @@ The core model is **directional interest** — a user likes another profile, and
 Enforced at the schema level — cannot be bypassed by the client.
 
 - **Role compatibility**: seekers see givers/both, givers see seekers/both — enforced in `get_browse_profiles` SQL
-- **No self-match**: `p_user_id != pp.id` in `get_browse_profiles`
+- **No self-match**: the caller is excluded in `get_browse_profiles`
+- **Caller identity**: `get_browse_profiles` and `get_thread_list` use `auth.uid()`; a `p_user_id` for someone else has no effect
 - **No re-like**: `likes` table has a unique constraint on `(from_user_id, to_user_id)`
 - **Mutual like required**: a `matches` row is only created by the `handle_mutual_like()` trigger
 
-#### `handle_mutual_like()` Trigger (`schema.sql:169-201`)
+#### `handle_mutual_like()` Trigger (`schema.sql`)
 
 Fires `AFTER INSERT` on `likes`. Logic:
 1. Check if the reverse like already exists (`to_user_id → from_user_id`)
@@ -62,6 +63,7 @@ Applied when loading profiles for the browse feed. User-configurable via the fil
 | Insemination preference | any | `browse-filters.tsx` → RPC param |
 | Age range | 18–45 | `browse-filters.tsx` → RPC param |
 | Verified only | off | `browse-filters.tsx` → RPC param |
+| Radius | off | `browse-filters.tsx` → RPC param; candidate location is rounded to 0.1° (about 11 km), so distances are approximate |
 | Results per fetch | 20 | `p_limit` param |
 | Ranking | compatibility score (desc), then join date | `get_browse_profiles` SQL |
 
@@ -161,7 +163,7 @@ Users control which fields are visible on their browse card (`preference-transpa
 
 | File | Role |
 |---|---|
-| `supabase/schema.sql:169-201` | `handle_mutual_like()` trigger — core match creation |
+| `supabase/schema.sql` | `handle_mutual_like()` trigger — core match creation |
 | `app/(tabs)/browse.tsx` | Browse feed, like/pass actions; calls `get_browse_profiles` RPC |
 | `app/(screens)/browse-filters.tsx` | User-configurable soft filters |
 | `app/(screens)/deal-breakers.tsx` | Auto-decline rule configuration |
@@ -169,7 +171,8 @@ Users control which fields are visible on their browse card (`preference-transpa
 | `app/(tabs)/interest.tsx` | Inbound interest feed |
 | `app/(screens)/intent-inbox.tsx` | Accept/pass workflow for inbound likes |
 | `lib/compatibility.ts` | `scoreCompatibility()` and `compatSummary()` — TypeScript scoring (match-reveal + like-compose) |
-| `supabase/ranking.sql` | `get_browse_profiles()` RPC, `record_profile_view()` RPC, `profile_views` table, `browse_passes` table |
+| `supabase/migrations/privacy_hardening.sql` | `get_browse_profiles()` and `get_thread_list()` RPCs, `public_profiles` view, access rules |
+| `supabase/ranking.sql` | `record_profile_view()` RPC, `profile_views` table, `browse_passes` table |
 | `app/(screens)/like-compose.tsx` | Like composition — fetches target profile, renders live compat pill |
 | `app/(onboarding)/involvement.tsx` | Involvement tier selection + tier-gap filter explanation |
 | `app/(screens)/preference-transparency.tsx` | Visibility controls for profile fields |

@@ -1,7 +1,8 @@
-import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Linking } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { NM } from '@/constants/tokens';
+import { openMedicalFile } from '@/lib/uploadFile';
 
 const DOC_PREFIX = 'DOC_SHARE:';
 
@@ -10,12 +11,25 @@ interface Props {
   text: string;
 }
 
-function DocBubble({ me, url, name }: { me: boolean; url: string; name: string }) {
+function DocBubble({ me, fileRef, name }: { me: boolean; fileRef: string; name: string }) {
+  const [opening, setOpening] = useState(false);
+  const open = async () => {
+    setOpening(true);
+    try {
+      await openMedicalFile(fileRef);
+    } catch {
+      Alert.alert('Could not open document', "Check your connection and try again. If it still won't open, ask for it to be shared again.");
+    } finally {
+      setOpening(false);
+    }
+  };
   const isPdf = name.toLowerCase().endsWith('.pdf');
   return (
     <TouchableOpacity
       style={[s.docBubble, me ? s.me : s.them]}
-      onPress={() => Linking.openURL(url)}
+      onPress={open}
+      disabled={opening}
+      accessibilityRole="button"
       activeOpacity={0.75}
     >
       <View style={[s.docIcon, { backgroundColor: me ? 'rgba(255,255,255,0.15)' : NM.lavenderSoft }]}>
@@ -27,7 +41,7 @@ function DocBubble({ me, url, name }: { me: boolean; url: string; name: string }
       </View>
       <View style={s.docBody}>
         <Text style={[s.docName, { color: me ? NM.cream : NM.ink }]} numberOfLines={1}>{name}</Text>
-        <Text style={[s.docTap, { color: me ? 'rgba(255,255,255,0.65)' : NM.ink3 }]}>Tap to open</Text>
+        <Text style={[s.docTap, { color: me ? 'rgba(255,255,255,0.65)' : NM.ink3 }]}>{opening ? 'Opening…' : 'Tap to open'}</Text>
       </View>
       <Ionicons name="open-outline" size={14} color={me ? 'rgba(255,255,255,0.6)' : NM.ink3} />
     </TouchableOpacity>
@@ -37,8 +51,12 @@ function DocBubble({ me, url, name }: { me: boolean; url: string; name: string }
 export default function ChatBubble({ me, text }: Props) {
   if (text.startsWith(DOC_PREFIX)) {
     try {
-      const payload = JSON.parse(text.slice(DOC_PREFIX.length)) as { url: string; name: string };
-      return <DocBubble me={me} url={payload.url} name={payload.name} />;
+      const payload = JSON.parse(text.slice(DOC_PREFIX.length));
+      // Older messages carry a public URL instead of a path.
+      const fileRef = payload.path ?? payload.url;
+      if (typeof fileRef === 'string' && typeof payload.name === 'string') {
+        return <DocBubble me={me} fileRef={fileRef} name={payload.name} />;
+      }
     } catch {
       // fall through to plain text
     }

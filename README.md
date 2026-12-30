@@ -64,7 +64,7 @@ lib/                # Supabase client, helpers
 store/              # Zustand stores
 supabase/
   functions/        # Edge Functions (send-user-notification, etc.)
-  schema.sql        # Full DB schema (idempotent, safe to re-run)
+  schema.sql        # Tables, RLS, triggers (see Database for setup order)
 types/
   database.ts       # TypeScript types matching DB schema
 ```
@@ -89,11 +89,41 @@ RevenueCat manages premium tiers. `subscriptionStore` exposes `isPremium` and pu
 
 ### Push Notifications
 
-All notifications go through the `send-user-notification` Edge Function, which checks per-user preferences before sending to Expo Push API.
+All notifications go through the `send-user-notification` Edge Function, which checks that the two users are connected (a like or a match), writes the text itself, and checks per-user preferences before sending to Expo Push API.
 
 ## Database
 
-Run `supabase/schema.sql` against your Supabase project to set up all tables, RLS policies, triggers, and RPCs. The file is idempotent — safe to re-run.
+**New project:** run these in the Supabase SQL editor, in this order. All are safe to re-run.
+
+1. `supabase/schema.sql`
+2. `supabase/ranking.sql`
+3. `supabase/migrations/add_location_to_profiles.sql`
+4. `supabase/migrations/delete_my_account_rpc.sql`
+5. `supabase/migrations/storage_profile_photos_rls.sql`
+6. `supabase/migrations/privacy_hardening.sql` (always last)
+
+Then deploy the `send-user-notification` function (see Edge Functions).
+
+Skip `add_blocked_users.sql`, `add_notification_prefs.sql`, `add_profile_photo_urls.sql` and `add_prompts_column.sql`: `schema.sql` already covers them. `setup_cron_jobs.sql` is optional and has placeholders to fill in first.
+
+**Existing project:** roll out the privacy hardening in this order. Try it on a Supabase branch or a test project first.
+
+1. Deploy the `send-user-notification` function. It still accepts requests from older app versions.
+2. Review the current access policies, and drop any that are not in this repo's SQL files and not needed:
+
+   ```sql
+   select schemaname, tablename, policyname, permissive, roles, cmd, qual, with_check
+   from pg_policies
+   where (schemaname = 'public' and tablename in ('profiles', 'likes', 'matches', 'threads', 'messages',
+          'reports', 'blocked_users', 'ratings', 'profile_views', 'browse_passes'))
+      or (schemaname = 'storage' and tablename = 'objects')
+   order by schemaname, tablename, policyname;
+   ```
+
+3. Run `supabase/migrations/privacy_hardening.sql`. If it finds an unknown policy on a core table, it names it and changes nothing. Medical files become private, so older app versions can no longer open shared documents.
+4. Release the app update.
+
+`privacy_hardening.sql` lists the `profiles` columns the app may write. Add any new client-written column to that list.
 
 Key tables: `profiles`, `matches`, `threads`, `messages`, `likes`, `reports`, `ratings`
 

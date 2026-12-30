@@ -15,6 +15,7 @@ import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/store/authStore';
 import { Message, PublicProfile } from '@/types/database';
 import { notifyNewMessage } from '@/lib/notifications';
+import { medicalFilePath } from '@/lib/uploadFile';
 
 export default function Chat() {
   const router = useRouter();
@@ -44,18 +45,24 @@ export default function Chat() {
       );
       return;
     }
-    const fileButtons = files.map((url) => {
-      const name = url.split('/').pop() ?? 'Document';
+    const fileButtons = files.map((ref) => {
+      const name = ref.split('/').pop() ?? 'Document';
       return {
         text: name,
         onPress: async () => {
           if (!session?.user || !threadId) return;
-          const payload = JSON.stringify({ url, name });
-          await supabase.from('messages').insert({
+          const path = medicalFilePath(ref);
+          if (!path) {
+            Alert.alert('Could not share document', 'Please upload it again from your Profile tab.');
+            return;
+          }
+          const payload = JSON.stringify({ path, name });
+          const { error } = await supabase.from('messages').insert({
             thread_id: threadId,
             sender_id: session.user.id,
             content: `DOC_SHARE:${payload}`,
           });
+          if (error) Alert.alert('Error', 'Could not share document. Please try again.');
         },
       };
     });
@@ -201,12 +208,7 @@ export default function Chat() {
           return true;
         });
       });
-      if (otherId) {
-        const senderName = profile?.is_anonymous
-          ? (profile.display_name ?? 'Someone')
-          : (profile?.first_name ?? 'Someone');
-        notifyNewMessage(otherId, senderName);
-      }
+      if (otherId) notifyNewMessage(otherId);
     }
     setSending(false);
   };

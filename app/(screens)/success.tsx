@@ -4,9 +4,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { NM } from '@/constants/tokens';
 import NMBtn from '@/components/NMBtn';
-import { useAuthStore } from '@/store/authStore';
 
-const JOURNEY_COLORS = [NM.lavender, NM.peach, NM.sage, NM.butter, NM.rose];
 const CONFETTI_COLORS = [NM.lavender, NM.peach, NM.sage, NM.rose, NM.gold];
 const CONFETTI = Array.from({ length: 36 });
 
@@ -18,25 +16,14 @@ export default function Success() {
     journeyType?: string;
     badgeLabel?: string;
   }>();
-  const profile = useAuthStore((s) => s.profile);
 
   const partnerDisplay = partnerName ?? 'your partner';
-  const journeyCount = (profile?.journeys_completed ?? 0) + 1;
-  const journeyBlocks = Math.min(journeyCount, 8);
   const medal = badgeLabel ?? 'Kindred';
-  const ordinalSuffix = (n: number) => {
-    const s = ['th', 'st', 'nd', 'rd'];
-    const v = n % 100;
-    return s[(v - 20) % 10] || s[v] || s[0];
-  };
-  const journeyOrdinal = `${journeyCount}${ordinalSuffix(journeyCount)} journey`;
 
   const confettiAnims = useRef(CONFETTI.map(() => new Animated.Value(0))).current;
   const medalScale = useRef(new Animated.Value(0)).current;
   const medalGlow = useRef(new Animated.Value(0.4)).current;
   const contentAnim = useRef(new Animated.Value(0)).current;
-  const journeyAnim = useRef(new Animated.Value(0)).current;
-  const journeyBlockAnims = useRef(Array.from({ length: 8 }).map(() => new Animated.Value(0))).current;
   const ratingAnim = useRef(new Animated.Value(0)).current;
   const actionsAnim = useRef(new Animated.Value(0)).current;
   const glowLoopRef = useRef<any>(null);
@@ -67,17 +54,6 @@ export default function Success() {
     });
 
     Animated.timing(contentAnim, { toValue: 1, duration: 400, delay: 500, useNativeDriver: true }).start();
-    Animated.timing(journeyAnim, { toValue: 1, duration: 400, delay: 700, useNativeDriver: true }).start();
-
-    Animated.parallel(
-      journeyBlockAnims.slice(0, journeyBlocks).map((anim, i) =>
-        Animated.sequence([
-          Animated.delay(800 + i * 80),
-          Animated.spring(anim, { toValue: 1, friction: 6, tension: 120, useNativeDriver: true }),
-        ])
-      )
-    ).start();
-
     Animated.timing(ratingAnim, { toValue: 1, duration: 400, delay: 1100, useNativeDriver: true }).start();
     Animated.timing(actionsAnim, { toValue: 1, duration: 400, delay: 1250, useNativeDriver: true }).start();
 
@@ -114,7 +90,6 @@ export default function Success() {
             <View style={s.medal}>
               <Text style={s.medalStar}>★</Text>
               <Text style={s.medalLabel}>{medal}</Text>
-              <Text style={s.medalSub}>{journeyOrdinal}</Text>
             </View>
           </Animated.View>
 
@@ -128,29 +103,6 @@ export default function Success() {
             <Text style={s.sub}>
               You've earned the {medal} badge. Would you like to leave {partnerDisplay} a private rating?
             </Text>
-          </Animated.View>
-
-          <Animated.View style={[s.journeyCard, {
-            opacity: journeyAnim,
-            transform: [{ translateY: journeyAnim.interpolate({ inputRange: [0, 1], outputRange: [20, 0] }) }],
-          }]}>
-            <View style={s.journeyHeader}>
-              <Text style={s.journeyLabel}>Your journeys</Text>
-              <Text style={s.journeyCount}>{journeyCount} / ∞</Text>
-            </View>
-            <View style={s.journeyRow}>
-              {Array.from({ length: journeyBlocks }).map((_, i) => (
-                <Animated.View
-                  key={i}
-                  style={[s.journeyBlock, {
-                    backgroundColor: JOURNEY_COLORS[i % JOURNEY_COLORS.length],
-                    transform: [{ scale: journeyBlockAnims[i] }],
-                  }]}
-                >
-                  <Ionicons name="checkmark" size={14} color="#fff" />
-                </Animated.View>
-              ))}
-            </View>
           </Animated.View>
 
           <Animated.View style={[s.ratingPreview, {
@@ -200,20 +152,10 @@ const s = StyleSheet.create({
   },
   medalStar: { fontSize: 42, color: NM.gold },
   medalLabel: { fontSize: 9, color: NM.ink3, letterSpacing: 1.6, textTransform: 'uppercase', marginTop: 4, fontWeight: '600' },
-  medalSub: { fontSize: 13, color: NM.ink, fontStyle: 'italic', marginTop: 2 },
   kicker: { fontSize: 11, color: NM.peachDeep, letterSpacing: 2, textTransform: 'uppercase', fontWeight: '600', marginBottom: 10, textAlign: 'center' },
   title: { fontSize: 36, lineHeight: 40, color: NM.ink, letterSpacing: -0.8, fontWeight: '300', textAlign: 'center', marginBottom: 14 },
   italic: { fontStyle: 'italic', fontWeight: '400' },
   sub: { fontSize: 15, lineHeight: 22, color: NM.ink2, textAlign: 'center', marginBottom: 28 },
-  journeyCard: {
-    width: '100%', backgroundColor: 'rgba(255,255,255,0.7)',
-    borderRadius: NM.r.xl, padding: 16, marginBottom: 16,
-  },
-  journeyHeader: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 },
-  journeyLabel: { fontSize: 10, color: NM.ink3, letterSpacing: 1, textTransform: 'uppercase', fontWeight: '600' },
-  journeyCount: { fontSize: 10, color: NM.ink3, fontWeight: '600' },
-  journeyRow: { flexDirection: 'row', gap: 6 },
-  journeyBlock: { flex: 1, height: 32, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   ratingPreview: {
     width: '100%', backgroundColor: '#fff',
     borderRadius: NM.r.xl, padding: 16, marginBottom: 24, ...NM.shadow.card,

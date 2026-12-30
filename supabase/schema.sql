@@ -1,6 +1,7 @@
 -- Kindred database schema
 -- Run this in the Supabase SQL editor
 -- Safe to re-run: all statements are idempotent.
+-- The public_profiles view and access rules are in migrations/privacy_hardening.sql, which runs last.
 
 create extension if not exists "uuid-ossp";
 
@@ -137,49 +138,6 @@ drop policy if exists "profiles_update_own" on profiles;
 create policy "profiles_update_own" on profiles
   for update using (id = auth.uid());
 
--- public profile view: safe fields only for discovery and messaging surfaces
--- security_invoker = false bypasses profiles RLS intentionally (view exposes only safe columns),
--- but we filter here so direct queries can't reach inactive/incomplete profiles.
--- DROP + CREATE instead of CREATE OR REPLACE because Postgres does not allow
--- reordering or inserting columns mid-list via OR REPLACE.
-drop view if exists public_profiles;
-create view public_profiles
-with (security_invoker = false) as
-select
-  id,
-  first_name,
-  display_name,
-  is_anonymous,
-  date_of_birth,
-  country,
-  role,
-  giver_types,
-  insemination_preference,
-  involvement_level,
-  bio,
-  prompts,
-  ethnicity,
-  education,
-  hair_color,
-  eye_color,
-  blood_type,
-  alcohol_frequency,
-  smoking_frequency,
-  drug_frequency,
-  profile_photo_url,
-  profile_photo_urls,
-  verification_status,
-  is_active,
-  onboarding_complete,
-  journeys_completed,
-  created_at,
-  updated_at
-from profiles
-where is_active = true
-  and onboarding_complete = true;
-
-grant select on public_profiles to authenticated;
-
 -- likes
 drop policy if exists "likes_select_own" on likes;
 create policy "likes_select_own" on likes
@@ -297,7 +255,7 @@ begin
   end if;
   return new;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = public, pg_temp;
 
 drop trigger if exists on_like_insert on likes;
 create trigger on_like_insert
@@ -311,7 +269,7 @@ begin
   update threads set last_message_at = new.created_at where id = new.thread_id;
   return new;
 end;
-$$ language plpgsql security definer;
+$$ language plpgsql security definer set search_path = public, pg_temp;
 
 drop trigger if exists on_message_insert on messages;
 create trigger on_message_insert
@@ -365,7 +323,6 @@ alter table profiles add column if not exists preference_visibility jsonb defaul
 -- Run these separately in the Supabase dashboard > Storage, or via the API:
 --
 -- insert into storage.buckets (id, name, public) values ('profile-photos', 'profile-photos', true);
--- insert into storage.buckets (id, name, public) values ('medical-files', 'medical-files', false);
 -- insert into storage.buckets (id, name, public) values ('verification', 'verification', false);
 --
 -- Storage policies (authenticated users can upload to their own folder):
@@ -376,8 +333,4 @@ alter table profiles add column if not exists preference_visibility jsonb defaul
 -- create policy "profile_photos_read" on storage.objects for select
 --   using (bucket_id = 'profile-photos');
 --
--- create policy "medical_files_upload" on storage.objects for insert
---   with check (bucket_id = 'medical-files' and auth.uid()::text = (storage.foldername(name))[1]);
---
--- create policy "medical_files_read" on storage.objects for select
---   using (bucket_id = 'medical-files' and auth.uid()::text = (storage.foldername(name))[1]);
+-- The medical-files bucket and policies are in migrations/privacy_hardening.sql.

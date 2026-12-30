@@ -14,7 +14,7 @@ Notifications.setNotificationHandler({
   }),
 });
 
-type NotificationPreference = 'match' | 'message' | 'like' | 'journey';
+type NotificationPreference = 'message' | 'like' | 'journey';
 
 export async function registerForPushNotifications(): Promise<string | null> {
   try {
@@ -63,64 +63,25 @@ export async function savePushToken(userId: string, token: string) {
     .eq('id', userId);
 }
 
-async function sendUserNotification(
-  recipientId: string,
-  title: string,
-  body: string,
-  preference: NotificationPreference,
-  data?: Record<string, unknown>,
-) {
+// The edge function checks the relationship and writes the text itself.
+async function sendUserNotification(recipientId: string, preference: NotificationPreference) {
   try {
     await supabase.functions.invoke('send-user-notification', {
-      body: {
-        recipientId,
-        title,
-        body,
-        preference,
-        data: data ?? {},
-      },
+      body: { recipientId, preference },
     });
   } catch {
     // Notifications should never block the user flow.
   }
 }
 
-export async function notifyNewMatch(matchedUserId: string, senderName: string) {
-  await sendUserNotification(
-    matchedUserId,
-    'New match!',
-    `You matched with ${senderName} on Kindred.`,
-    'match',
-    { type: 'match' },
-  );
+export async function notifyNewMessage(recipientId: string) {
+  await sendUserNotification(recipientId, 'message');
 }
 
-export async function notifyNewMessage(recipientId: string, senderName: string) {
-  await sendUserNotification(
-    recipientId,
-    `Message from ${senderName}`,
-    'Tap to read and reply.',
-    'message',
-    { type: 'message' },
-  );
-}
-
-export async function notifyJourneyConfirmation(partnerId: string, milestoneLabel: string, confirmerName: string) {
-  await sendUserNotification(
-    partnerId,
-    'Journey confirmation received',
-    `${confirmerName} confirmed a ${milestoneLabel}. Open Kindred to confirm your side.`,
-    'journey',
-    { type: 'journey' },
-  );
+export async function notifyJourneyConfirmation(partnerId: string) {
+  await sendUserNotification(partnerId, 'journey');
 }
 
 export async function notifyNewLike(recipientId: string) {
-  await sendUserNotification(
-    recipientId,
-    'Someone liked your profile',
-    'Open Kindred to see who.',
-    'like',
-    { type: 'like' },
-  );
+  await sendUserNotification(recipientId, 'like');
 }
